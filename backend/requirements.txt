@@ -1,0 +1,10 @@
+Flask==3.0.3
+Flask-Cors==4.0.0
+paho-mqtt==1.6.1
+pymongo==4.10.1
+python-dotenv==1.0.1
+google-cloud-dialogflow==2.31.0
+google-generativeai==0.4.0
+Adafruit_IO==2.8.0
+schedule==1.2.1
+requests==2.32.3

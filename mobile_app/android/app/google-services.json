@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "338599570427",
+    "project_id": "login-firebase-5815a",
+    "storage_bucket": "login-firebase-5815a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:338599570427:android:6fb19ed6bd8fc2102c795e",
+        "android_client_info": {
+          "package_name": "com.example.smart_home_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC63M-rQW5TuM98tAKy6wQAuEnOHcnhXL0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

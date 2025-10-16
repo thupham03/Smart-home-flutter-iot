@@ -1,0 +1,67 @@
+version: "3.9"
+
+services:
+  conn:
+    build: .
+    container_name: conn_service
+    command: python app/conn.py
+    env_file: .env
+    restart: always
+    depends_on:
+      - mongodb
+    networks:
+      - smarthome
+
+  nlp:
+    build: .
+    container_name: nlp_service
+    command: python app/nlp.py
+    env_file: .env
+    restart: always
+    depends_on:
+      - mongodb
+    networks:
+      - smarthome
+
+  gemini:
+    build: .
+    container_name: gemini_service
+    command: python app/gemini.py
+    env_file: .env
+    restart: always
+    volumes:
+      - ./key:/app/key
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+    networks:
+      - smarthome
+
+  timer:
+    build: .
+    container_name: timer_service
+    command: python app/timer.py
+    env_file: .env
+    restart: always
+    ports:
+      - "8386:8386"
+    networks:
+      - smarthome
+
+  mongodb:
+    image: mongo:7
+    container_name: mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - smarthome
+
+volumes:
+  mongo_data:
+
+networks:
+  smarthome:
